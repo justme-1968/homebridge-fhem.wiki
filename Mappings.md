@@ -62,6 +62,8 @@ and several optional ones:
 | `linkedTo=` | to link the current service to ?? _This has to be explained better._ |
 
 
+
+
 ### Parameters for direction FHEM -> HomeKit
 
 
@@ -74,14 +76,33 @@ and several optional ones:
 | threshold | threshold for the convertion of numbers into bool values |
 | invert | inverts the FHEM reading |
 | part | if the reading consists of a space separated list ("12.0 10 5") you can define which part of the list should be taken as value for the reading. Index starts with 0. e.g. Part=1 would be 10 in the example string above.
-| values | [from]:[to] mapping of readings from FHEM to value in HomeKit. Several pairs can be defined by Separation with semicolon [pair1};[pair2];[pair3] ...<br><br>[from] might be a value or a regex (starting and ending with /) e.g. /[regex]/.<br><br>[to] might be a value or a constant of the characteristic (which is declared in HomeKitTypes.js|
+| values | Possibility to substitute reading values by a new mapping. <br><br>[from]:[to] mapping of readings from FHEM to value in HomeKit. Several pairs can be defined by Separation with semicolon [pair1};[pair2];[pair3] ...<br><br>[from] might be a value or a regex (starting and ending with /) e.g. /[regex]/.<br><br>[to] might be a value or a constant of the characteristic (which is declared in HomeKitTypes.js|
 | valueOn<br>valueOff | values which reflect true/false or on/off. This is only possible for bool characteristics and is a quick way of defining these (instead of using "values"). If one of valueOn or valueOff is defined, the other one will be automatically the opposite value. |
 
 The sequence of transformations is: eventMap, part, values, valueOn/valueOff, threshold, max, maxValue/minValue/minStep, invert
 
+Sample:
+
+`PositionState=motor,values=/^up/:INCREASING;/^down/:DECREASING;/.*/:STOPPED On=state,valueOn=/on|dim/,valueOff=off`
+
+For characteristic "PositionState":
+| Parameter | Description |
+| ------------- | ------------- |
+| motor | Reading "motor" of the FHEM device |
+| values=/^up/:INCREASING;/^down/:DECREASING;/.*/:STOPPED | The value of "motor" will be substituted by "INCREASING", if motor starts with "up", if it starts with "down", the string "DECREASING" will be sent to Homekit. For all other reading values it will be sent "STOPPED" to Homekit. |
+
+For characteristic "On":
+| Parameter | Description |
+| ------------- | ------------- |
+| state | Reading "state" of the FHEM device |
+| valueOn=/on|dim/ | "On" will be true if state is either "on" or "dim" |
+| valueOff=off | "On" will be false if state is "off" |
+
+
+
+
+
 
 to be continued...
-
-
 
 
