@@ -26,16 +26,13 @@ I recommend to start a new line with each description, then it is much better re
 
 Each characteristic description can be either
 
-the command `clear`: this means all other mappings/descriptions of the device will be cleared and you can define it entirely new.
+| Characteristic Description  | Explanation |
+| ------------- | ------------- |
+| `clear`  | the command `clear` means all other mappings/descriptions of the device will be cleared and you can define it entirely new.  |
+| `[characteristic]=[parameter definition 1],[parameter definition 2], ...`  | Definition how to proceed with the `[characteristic]`. You can assign one more parameter definitions to each characteristic. Separate the definitions by commas. |
 
 
-or 
-
-a definition how to proceed with the characteristic, by assigning parameters to it. A characteristic can have several parameters, to define all you can separate them by commas:
-
-`[characteristic]=[parameter1],[parameter2],...`
-
-To check which characteristics and parameter for your device exist, have a look at the homebridge API:
+To check which characteristics for your device exist, have a look at the homebridge API:
 Example of device Valve: [Homebridge API (Device Valve)](https://developers.homebridge.io/#/service/Valve)
 
 In this Example you have 3 mandatory characteristics:
@@ -51,24 +48,32 @@ and several optional ones:
 * Status Fault
 * Name
 
-
 ## Parameters
+ 
 
 
-each parameter can be of the form
+| Parameter definition | Description |
+| ------------- | ------------- |
+| `[parameter]::[parameter]`  | The `[parameter]` will be ignored (original text: where parts can be omitted from left to right)|
+| `[parameter]=[value]` | Assign a value to a parameter (see list of all parameters below). |
+| `[characteristic mapping]` | the name of an already mapped characteristic to copy the configuration from there
+| `clear` | the special clear to clear the mappings for the current characteristic. This is similar to the clear command in for the whole characteristics mappings, however this clear here clears only a specific characteristic  |
+| `linkedTo=` | to link the current service to ?? _This has to be explained better._ |
 
-* :: where parts can be omitted from left to right or
-* =
-* the name of an already mapped characteristic to copy the configuration from there
-* the special clear to clear the mappings for the current characteristic
-* linkedTo= to link the current service to
-* characteristic names can be given as <service_name>#<characteristic_name> to create multiple services for a device this can also include a subtype like so: <service_name>()#<characteristic_name> to create multiple services of the same type
+
+Characteristic names can be given as <service_name>#<characteristic_name> to create multiple services for a device this can also include a subtype like so: <service_name>()#<characteristic_name> to create multiple services of the same type
 the following special values for a description are recognized: clear -> clears all mappings for this device
 e.g:
 
-attr <thermostat> genericDeviceType thermostat
-attr <thermostat> homebridgeMapping TargetTemperature=target::target,minValue=18,maxValue=25,minStep=0.5 CurrentTemperature=myTemp:temperature
+`attr <thermostat> genericDeviceType thermostat`
+`attr <thermostat> homebridgeMapping TargetTemperature=target::target,minValue=18,maxValue=25,minStep=0.5 `CurrentTemperature=myTemp:temperature
 this would define a thermostat device with a command target to set the desired temperature, a reading target that indicates the desired target temperature, the desired min, max and step values and a current temeprature comming from the temperature reading of the device myTemp.
 
 the names for the stadard service and characteristic types can be found here: .../hap-nodejs/lib/gen/HomeKitTypes.js
+
+
+to be continued...
+
+
+
 
