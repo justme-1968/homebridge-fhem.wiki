@@ -3,9 +3,9 @@ Mapping is the most crucial part to link Homekit with FHEM. All readings, action
 
 Especially when the standard mapping is not sufficient you have the possibility to extend and adapt the mappings in various ways.
 
-Mappings are defined with the FHEM Attribute homebridgeMapping.
+Mappings are defined with the FHEM Attribute `homebridgeMapping`.
 
-All entries in homebridgeMappings are parsed from left to right.
+All entries in `homebridgeMapping` are parsed from left to right.
 
 ## Characteristics
 
