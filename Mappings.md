@@ -62,7 +62,7 @@ and several optional ones:
 | `linkedTo=` | to link the current service to ?? _This has to be explained better._ |
 
 
-Parameters for direction FHEM -> HomeKit
+### Parameters for direction FHEM -> HomeKit
 
 
 | Parameter | Description |
@@ -74,7 +74,7 @@ Parameters for direction FHEM -> HomeKit
 | threshold | threshold for the convertion of numbers into bool values |
 | invert | inverts the FHEM reading |
 | part | if the reading consists of a space separated list ("12.0 10 5") you can define which part of the list should be taken as value for the reading. Index starts with 0. e.g. Part=1 would be 10 in the example string above.
-| values | <from>:<to> mapping of readings from FHEM to value in HomeKit. Several pairs can be defined by Separation with semicolon <pair1>;<pair2>;<pair3> ...<br><br><from> might be a value or a regex (starting and ending with /) e.g. /<regex>/.<br><br><to> might be a value or a constant of the characteristic (which is declared in HomeKitTypes.js|
+| values | <from>:<to> mapping of readings from FHEM to value in HomeKit. Several pairs can be defined by Separation with semicolon [pair1};[pair2];[pair3] ...<br><br>[from] might be a value or a regex (starting and ending with /) e.g. /[regex]/.<br><br>[to] might be a value or a constant of the characteristic (which is declared in HomeKitTypes.js|
 | valueOn<br>valueOff | values which reflect true/false or on/off. This is only possible for bool characteristics and is a quick way of defining these (instead of using "values"). If one of valueOn or valueOff is defined, the other one will be automatically the opposite value. |
 
 The sequence of transformations is: eventMap, part, values, valueOn/valueOff, threshold, max, maxValue/minValue/minStep, invert
