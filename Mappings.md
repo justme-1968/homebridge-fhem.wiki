@@ -95,7 +95,7 @@ For characteristic "On":
 | Parameter | Description |
 | ------------- | ------------- |
 | state | Reading "state" of the FHEM device |
-| `valueOn=/on|dim/` | "On" will be true if state is either "on" or "dim" |
+| valueOn=/on\|dim/ | "On" will be true if state is either "on" or "dim" |
 | valueOff=off | "On" will be false if state is "off" |
 
 
