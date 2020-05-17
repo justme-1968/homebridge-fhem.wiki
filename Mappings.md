@@ -57,7 +57,8 @@ and several optional ones:
 | `[reading]`  | Single reading value (e.g. state). This reading is sent for this characteristic to HomeKit.  |
 | `[cmd]::[reading]`  | Command and Reading for this characteristic. Means it can be set from Homekit (via cmd) and sent to Homekit (via reading).  |
 | `[cmd]:[device]:[reading]`  | Includes device, if different from current device |
-| `[parameter]=[value]` | In addition to the characteristic "main" value, additional values (parameters) can be passed to Homekit (e.g. minValue etc.) See list of all parameters below. |
+| `[parameter]=[value]` | In addition to the characteristic "main" value, additional values (parameters) can be passed to Homekit (e.g. minValue etc.) See list of all parameters below.
+[value] can be a single value or a list of values (separated by semicolon ;) |
 | `clear` | the special command "clear" to clear the mappings for the current characteristic. This is similar to the clear command in for the whole characteristics mappings, however this clear here clears only a specific characteristic  |
 | `linkedTo=` | to link the current service to ?? _This has to be explained better._ |
 
