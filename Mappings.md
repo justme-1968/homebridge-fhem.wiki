@@ -14,12 +14,11 @@ Mappings are a space separated list of characteristic descriptions.
 `[characteristic descriptions] [characteristic descriptions] [characteristic descriptions] ...`
 
 
-I recommend to start a new line with each description, then it is much better readlable:
+I recommend to start a new line with each description, then it is much better readable:
 
 `[characteristic descriptions]`
 
 `[characteristic descriptions]`
-
 `[characteristic descriptions]`
 
 `...`
