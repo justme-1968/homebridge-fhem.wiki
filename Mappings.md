@@ -57,20 +57,27 @@ and several optional ones:
 | `[reading]`  | Single reading value (e.g. state). This reading is sent for this characteristic to HomeKit.  |
 | `[cmd]::[reading]`  | Command and Reading for this characteristic. Means it can be set from Homekit (via cmd) and sent to Homekit (via reading).  |
 | `[cmd]:[device]:[reading]`  | Includes device, if different from current device |
-| `[parameter]=[value]` | In addition to the characteristic "main" value, additional values (parameters) can be passed to Homekit (e.g. minValue etc.) See list of all parameters below. <br>[value] can be a single value or a list of values (separated by semicolon ;) |
+| `[parameter]=[value]` | In addition to the characteristic "main" value, additional values (parameters) can be passed to Homekit (e.g. minValue etc.) <br><br>[parameter] See list of all parameters below. <br><br>[value] can be a single value or a list of values (separated by semicolon ;) |
 | `clear` | the special command "clear" to clear the mappings for the current characteristic. This is similar to the clear command in for the whole characteristics mappings, however this clear here clears only a specific characteristic  |
 | `linkedTo=` | to link the current service to ?? _This has to be explained better._ |
 
 
-Characteristic names can be given as <service_name>#<characteristic_name> to create multiple services for a device this can also include a subtype like so: <service_name>()#<characteristic_name> to create multiple services of the same type
-the following special values for a description are recognized: clear -> clears all mappings for this device
-e.g:
+Parameters for direction FHEM -> HomeKit
 
-`attr <thermostat> genericDeviceType thermostat`
-`attr <thermostat> homebridgeMapping TargetTemperature=target::target,minValue=18,maxValue=25,minStep=0.5 `CurrentTemperature=myTemp:temperature
-this would define a thermostat device with a command target to set the desired temperature, a reading target that indicates the desired target temperature, the desired min, max and step values and a current temeprature comming from the temperature reading of the device myTemp.
 
-the names for the stadard service and characteristic types can be found here: .../hap-nodejs/lib/gen/HomeKitTypes.js
+| Parameter | Description |
+| ------------- | ------------- |
+| minValue<br>maxValue<br>minStep | Minimum, Max and Step values for all int and  float characteristics. |
+| max | the maximum value in FHEM if different from maxValue |
+| nocache | reading value will not be cached by homebridge if requested from Homekit. Instead it will be always checked in realtime. |
+| subtype | If there are several identical characteristic names for the same accessory, those characteristics can be differentiated by a unique name (subtype) | 
+| threshold | threshold for the convertion of numbers into bool values |
+| invert | inverts the FHEM reading |
+| part | if the reading consists of a space separated list ("12.0 10 5") you can define which part of the list should be taken as value for the reading. Index starts with 0. e.g. Part=1 would be 10 in the example string above.
+| values | <from>:<to> mapping of readings from FHEM to value in HomeKit. Several pairs can be defined by Separation with semicolon <pair1>;<pair2>;<pair3> ...<br><br><from> might be a value or a regex (starting and ending with /) e.g. /<regex>/.<br><br><to> might be a value or a constant of the characteristic (which is declared in HomeKitTypes.js|
+| valueOn<br>valueOff | values which reflect true/false or on/off. This is only possible for bool characteristics and is a quick way of defining these (instead of using "values"). If one of valueOn or valueOff is defined, the other one will be automatically the opposite value. |
+
+The sequence of transformations is: eventMap, part, values, valueOn/valueOff, threshold, max, maxValue/minValue/minStep, invert
 
 
 to be continued...
