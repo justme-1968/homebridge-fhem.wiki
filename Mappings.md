@@ -48,7 +48,7 @@ and several optional ones:
 * Status Fault
 * Name
 
-## Parameters
+## Parameter Definitions
  
 
 
