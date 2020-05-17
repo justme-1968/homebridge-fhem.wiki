@@ -21,7 +21,7 @@ Usually the device type is automatically detected, so no action is needed here:
 A full list of device types available in homebridge can be checked here:
 [Hombridge devices](https://developers.homebridge.io/#/service)
 
-If the device is not detected specify it with the FHEM Attribute **genericDeviceType**.
+If the device is not detected specify it with the FHEM Attribute `genericDeviceType`.
 
 This can also be used to differentiate switches (e.g. if switch triggers a light or an outlet). Accordingly in Homekit the light symbol or the switch symbol appears.
 
