@@ -42,6 +42,7 @@ In this Example you have 3 mandatory characteristics:
 * Active
 * In Use
 * Valve Type
+
 and several optional ones:
 * Set Duration
 * Remaining Duration
