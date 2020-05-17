@@ -81,7 +81,7 @@ and several optional ones:
 
 The sequence of transformations is: eventMap, part, values, valueOn/valueOff, threshold, max, maxValue/minValue/minStep, invert
 
-Sample:
+**Sample:**
 
 `PositionState=motor,values=/^up/:INCREASING;/^down/:DECREASING;/.*/:STOPPED On=state,valueOn=/on|dim/,valueOff=off`
 
