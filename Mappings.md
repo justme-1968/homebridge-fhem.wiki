@@ -55,12 +55,13 @@ and several optional ones:
 
 
 each parameter can be of the form
-:: where parts can be omitted from left to right or
-=
-the name of an already mapped characteristic to copy the configuration from there
-the special clear to clear the mappings for the current characteristic
-linkedTo= to link the current service to
-characteristic names can be given as <service_name>#<characteristic_name> to create multiple services for a device this can also include a subtype like so: <service_name>()#<characteristic_name> to create multiple services of the same type
+
+* :: where parts can be omitted from left to right or
+* =
+* the name of an already mapped characteristic to copy the configuration from there
+* the special clear to clear the mappings for the current characteristic
+* linkedTo= to link the current service to
+* characteristic names can be given as <service_name>#<characteristic_name> to create multiple services for a device this can also include a subtype like so: <service_name>()#<characteristic_name> to create multiple services of the same type
 the following special values for a description are recognized: clear -> clears all mappings for this device
 e.g:
 
