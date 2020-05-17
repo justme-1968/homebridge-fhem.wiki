@@ -12,8 +12,11 @@ All entries in `homebridgeMapping` are parsed from left to right.
 Mappings are a space separated list of characteristic descriptions.
 
 `[characteristic descriptions]`
+
 `[characteristic descriptions]`
+
 `[characteristic descriptions]`
+
 `...`
 
 I recommend to start a new line with each description, then it is much better readlable:
