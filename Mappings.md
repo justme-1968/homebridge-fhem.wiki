@@ -19,6 +19,7 @@ I recommend to start a new line with each description, then it is much better re
 `[characteristic descriptions]`
 
 `[characteristic descriptions]`
+
 `[characteristic descriptions]`
 
 `...`
