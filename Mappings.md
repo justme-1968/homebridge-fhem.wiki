@@ -7,7 +7,7 @@ Mappings are defined with the FHEM Attribute homebridgeMapping.
 
 All entries in homebridgeMappings are parsed from left to right.
 
-# Characteristics
+## Characteristics
 
 Mappings are a space separated list of characteristic descriptions.
 
@@ -47,7 +47,7 @@ and several optional ones:
 * Name
 
 
-# Parameters
+## Parameters
 
 
 each parameter can be of the form
